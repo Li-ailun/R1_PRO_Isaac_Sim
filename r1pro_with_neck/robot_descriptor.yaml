@@ -1,0 +1,29 @@
+api_version: 1.0
+robot_version: 1.0
+urdf_path: "/home/eren/r1_pro_with_neck/r1pro_with_neck/r1_pro_with_neck.urdf"
+
+# 告诉 Lula 它能控制哪些关节 (Configuration Space)
+cspace:
+  - left_arm_joint1
+  - left_arm_joint2
+  - left_arm_joint3
+  - left_arm_joint4
+  - left_arm_joint5
+  - left_arm_joint6
+  - left_arm_joint7
+
+# 告诉 Lula 这些关节的默认初始角度（必须与上面的 cspace 数量完全一致，这里填 7 个 0.0）
+default_q:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+
+# Lula IK 求解器配置
+kinematics:
+  left_arm:
+    base_link: "torso_link4"
+    end_effector_link: "left_gripper_link"
