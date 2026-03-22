@@ -567,20 +567,9 @@
         iyz="4.6641E-07"
         izz="0.021541" />
     </inertial>
-    <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="./usd/torso_link4.usd" />
-      </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.82353 0.82353 1 1" />
-      </material>
-    </visual>
+    
+<!-- 原脑袋visual定义 -->
+    
     <collision>
       <origin
         xyz="0 0 0"
@@ -652,38 +641,80 @@
   
   
   
-  <link name="neck_pan_link">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <mass value="0.05" /> <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
-    </inertial>
-  </link>
-
+  
+  
+<!-- 1. 左右旋转关节 (Yaw) -->
+  <!-- 这里的 origin 是基于 torso_link4 的相对位置 -->
   <joint name="neck_yaw_joint" type="revolute">
-    <origin xyz="0.065511 0.060003 0.47598" rpy="0 0 0" />
+    <!-- 根据你的 pan_link 坐标调整，确保它坐在脖子根部 -->
+    <origin xyz="0.00 -0.00 0.417" rpy="0 0 0" />
     <parent link="torso_link4" />
     <child link="neck_pan_link" />
-    <axis xyz="0 0 1" /> <limit lower="-1.5708" upper="1.5708" effort="20" velocity="2.0" /> </joint>
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="20" velocity="2.0" />
+  </joint>
 
-  <link name="neck_tilt_link">
+  <link name="neck_pan_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <mass value="0.05" />
       <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
     </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="./usd/neck_pan.stl" />
+      </geometry>
+      <material name=""><color rgba="0.3 0.3 0.3 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="./usd/neck_pan.stl" />
+      </geometry>
+    </collision>
   </link>
 
+  <!-- 2. 上下点头关节 (Pitch) -->
   <joint name="neck_pitch_joint" type="revolute">
-    <origin xyz="0 0 0" rpy="0 0 0" />
+    <!-- 关键：根据你提供的 1.59 和 1.56 的差值，Z 轴偏移量为 0.03 -->
+    <origin xyz="0 0 0.03" rpy="0 0 0" />
     <parent link="neck_pan_link" />
     <child link="neck_tilt_link" />
-    <axis xyz="0 1 0" /> <limit lower="-0.7854" upper="0.7854" effort="20" velocity="2.0" /> </joint>
+    <axis xyz="0 1 0" />
+    <limit lower="-0.7854" upper="0.7854" effort="20" velocity="2.0" />
+  </joint>
 
+  <link name="neck_tilt_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="./usd/neck_tilt.stl" />
+      </geometry>
+      <material name=""><color rgba="0.5 0.5 0.5 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="./usd/neck_tilt.stl" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- 3. ZED 相机 (固定在扁脑袋顶上) -->
   <joint name="zed_joint" type="fixed">
-    <origin xyz="0 0 0" rpy="-1.9199 0 -1.5708" />
+    <!-- 增加 Z 轴偏移，让相机坐在头顶。如果 0.12 不够就调到 0.15 -->
+    <origin xyz="0.02 0 0.12" rpy="-1.9199 0 -1.5708" />
     <parent link="neck_tilt_link" />
     <child link="zed_link" />
   </joint>
+  
+  
   
   
   
