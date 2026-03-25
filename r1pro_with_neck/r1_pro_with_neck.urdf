@@ -567,9 +567,20 @@
         iyz="4.6641E-07"
         izz="0.021541" />
     </inertial>
-    
-<!-- 原脑袋visual定义 -->
-    
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="./usd/torso_link4.usd" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.82353 0.82353 1 1" />
+      </material>
+    </visual>  
     <collision>
       <origin
         xyz="0 0 0"
@@ -614,29 +625,6 @@
         iyz="0.00028961"
         izz="0.012229" />
     </inertial>
-    <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="./usd/zed_link.usd" />
-      </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.82353 0.82353 1 1" />
-      </material>
-    </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="./usd/zed_link.usd" />
-      </geometry>
-    </collision>
   </link>
   
   
